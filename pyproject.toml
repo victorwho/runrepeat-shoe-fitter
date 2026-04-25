@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "runrepeat-ingest"
+version = "0.1.0"
+description = "RunRepeat running-shoe ingestion pipeline"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "duckdb>=1.2.2",
+  "httpx>=0.27.0",
+  "orjson>=3.10.0",
+  "pandas>=2.2.0",
+  "selectolax>=0.3.26",
+  "streamlit>=1.44.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.2.0",
+]
+
+[project.scripts]
+discover-running-shoes = "runrepeat_ingest.cli:main"
+backfill-running-shoes = "runrepeat_ingest.cli:main"
+sync-running-shoes = "runrepeat_ingest.cli:main"
+export-running-shoes = "runrepeat_ingest.cli:main"
+validate-running-shoes = "runrepeat_ingest.cli:main"
+visualize-running-shoes = "runrepeat_ingest.visualizer_cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
